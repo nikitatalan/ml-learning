@@ -219,11 +219,8 @@ df = pd.DataFrame(
 
 
 df = df.cumsum()
-
 plt.figure();
-
 df.plot();
-
 plt.legend(loc='best');
 
 
