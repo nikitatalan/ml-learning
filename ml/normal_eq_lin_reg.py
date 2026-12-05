@@ -1,5 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
 from sklearn.preprocessing import add_dummy_feature
 # generate some linear-looking data
 rng = np.random.default_rng(42)
@@ -20,6 +21,12 @@ X_new_b = add_dummy_feature(X_new)
 y_predict = X_new_b @ theta_best
 print(y_predict)
 
+# linear regression model
+lin_reg = LinearRegression()
+lin_reg.fit(X, y)
+print(lin_reg.intercept_, lin_reg.coef_)
+y_predict = lin_reg.predict(X_new)
+print(y_predict)
 
 fig, ax = plt.subplots(figsize=(10, 5))
 ax.scatter(X, y)
